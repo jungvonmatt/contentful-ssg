@@ -13,8 +13,8 @@ catalog:
   '@jungvonmatt/config-loader': ^0.6.2
   '@jungvonmatt/contentful-config': ^4.0.3
   '@jungvonmatt/contentful-ssg': ^4.0.3
-  '@lerna-lite/cli': ^5.6.4
-  '@lerna-lite/publish': ^5.6.4
+  '@lerna-lite/cli': ^5.9.1
+  '@lerna-lite/publish': ^5.9.1
   '@swc/core': ^1.16.18
   '@types/cli-progress': ^3.11.6
   '@types/dlv': ^1.1.5
@@ -75,26 +75,28 @@ catalog:
   vitest-sonar-reporter: ^3.0.0
 
 overrides:
-  '@oclif/core>minimatch': ^10.2.5
-  '@ts-morph/common>minimatch': ^10.2.5
+  '@oclif/core>minimatch': ^11.0.8
+  '@ts-morph/common>minimatch': ^11.0.8
   ajv@<6.14.0: ^6.14.0
   ajv@>=8.0.0 <8.18.0: '>=8.18.0'
   axios@>=1.0.0 <1.15.2: '>=1.15.2'
+  body-parser@>=2.0.0 <2.4.0: ^2.4.0
   brace-expansion@<1.1.13: '>=1.1.13'
   brace-expansion@>=2.0.0 <2.0.3: '>=2.0.3'
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
   defu@<6.1.5: '>=6.1.5'
-  follow-redirects@<1.16.0: '>=1.16.0'
+  follow-redirects@<1.16.2: ^1.16.2
+  glob@>=9.0.0 <14.0.6: ^14.0.6
   handlebars@<4.7.9: '>=4.7.9'
   lodash@<4.18.0: ^4.18.1
-  minimatch@>=10.0.0 <10.2.5: '>=10.2.5'
+  minimatch@>=7.0.0 <11.0.8: ^11.0.8
   minimatch@>=5.0.0 <5.1.8: '>=5.1.8'
-  minimatch@>=9.0.0 <9.0.7: '>=9.0.7'
   path-to-regexp@<0.1.13: ^0.1.13
   picomatch@<2.3.2: '>=2.3.2'
   picomatch@>=4.0.0 <4.0.4: '>=4.0.4'
   qs@>=6.7.0 <=6.14.1: '>=6.14.2'
   svgo@>=2.1.0 <2.8.1: '>=2.8.1'
-  tar@<7.5.11: '>=7.5.11'
+  tar@<8.0.2: ^8.0.2
   tinypool@>=2.0.0 <2.1.2: ^2.1.2
   uuid@<14.0.0: '>=14.0.0'
   vite: ^8.1.6
@@ -114,3 +116,8 @@ allowBuilds:
   oxfmt: true
   spawn-sync: true
   unrs-resolver: true
+
+# Keep npm release tooling compatible with tar 8 until these callers migrate upstream.
+patchedDependencies:
+  pacote@21.5.3: patches/pacote@21.5.3.patch
+  node-gyp@12.4.0: patches/node-gyp@12.4.0.patch
