@@ -22,8 +22,9 @@
     "format:check": "oxfmt --check",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:ci": "turbo run lint && vitest run --coverage",
-    "prepare": "husky"
+    "test:ci": "turbo run lint && vitest run --coverage && pnpm run test:release-tooling",
+    "prepare": "husky",
+    "test:release-tooling": "node --test scripts/release-tooling.test.mjs"
   },
   "dependencies": {
     "fs-extra": "^11.4.1"
