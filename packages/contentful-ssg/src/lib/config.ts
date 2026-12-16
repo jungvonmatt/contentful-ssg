@@ -1,7 +1,7 @@
 import chalk from 'chalk';
 import { gracefulExit } from 'exit-hook';
 import { resolve, dirname, isAbsolute } from 'path';
-import { pathToFileURL } from 'url';
+import { pathToFileURL } from 'node:url';
 import type {
   Config,
   ContentfulConfig,
